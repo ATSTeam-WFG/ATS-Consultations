@@ -11,6 +11,7 @@ import {
   PieChart, Pie, Cell, Sector,
 } from 'recharts'
 import type { Trend } from '@/lib/types'
+import { ExportReportButton } from '@/components/trends/ExportReportButton'
 
 interface TrendSummary {
   total_patterns: number
@@ -233,19 +234,22 @@ export default function TrendsPage() {
             </p>
           )}
         </div>
-        <button
-          onClick={runDetection}
-          disabled={running}
-          style={{
-            display: 'inline-flex', alignItems: 'center', gap: '0.375rem',
-            padding: '0.5rem 1rem', background: 'var(--ats-blue)', color: '#fff',
-            border: 'none', borderRadius: '0.375rem', fontSize: '0.875rem',
-            fontWeight: 600, cursor: running ? 'not-allowed' : 'pointer', opacity: running ? 0.7 : 1,
-          }}
-        >
-          <RefreshCw size={14} style={{ animation: running ? 'spin 1s linear infinite' : 'none' }} />
-          {running ? 'Running...' : 'Run detection'}
-        </button>
+        <div className="page-actions">
+          <ExportReportButton />
+          <button
+            onClick={runDetection}
+            disabled={running}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '0.375rem',
+              padding: '0.5rem 1rem', background: 'var(--ats-blue)', color: '#fff',
+              border: 'none', borderRadius: '0.375rem', fontSize: '0.875rem',
+              fontWeight: 600, cursor: running ? 'not-allowed' : 'pointer', opacity: running ? 0.7 : 1,
+            }}
+          >
+            <RefreshCw size={14} style={{ animation: running ? 'spin 1s linear infinite' : 'none' }} />
+            {running ? 'Running...' : 'Run detection'}
+          </button>
+        </div>
       </div>
 
       <div className="page-body">
